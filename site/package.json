@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "NEXT_TEST_WASM=1 next dev --webpack",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -11,8 +11,9 @@
     "prebuild": "npm run indice"
   },
   "dependencies": {
+    "@next/swc-wasm-nodejs": "16.5.3",
     "gray-matter": "^4.0.3",
-    "next": "16.4.2",
+    "next": "16.5.3",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "remark": "^15.0.1",
