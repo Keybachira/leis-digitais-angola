@@ -7,7 +7,7 @@ import {Friso} from "./Friso";
 import {Ir} from "./Ir";
 import {defineConsulta, useConsulta} from "@/lib/consulta";
 import {efeitoLegivel, textoLegivel, unido} from "@/lib/formatar";
-import {carrega, indiceCarregado, sugestoes, usePesquisa} from "@/lib/pesquisa";
+import {carrega, indiceCarregado, procura as pesquisa, sugestoes, usePesquisa} from "@/lib/pesquisa";
 import type {Troco} from "@/lib/friso";
 import {ALTURA_INICIO, ALTURA_PROCURA} from "@/lib/sitio";
 import type {Efeito} from "@/lib/tipos";
@@ -30,6 +30,14 @@ export function Inicio({repouso, procura, children}: {repouso: Faixa; procura: F
     const {indice, falhou, resultado, tenta} = usePesquisa(useDeferredValue(q));
     const acesos = useMemo(() => resultado && repouso.trocos.map((t) =>
         new Set(resultado.artigos.filter((a) => indice!.diplomas[a.diploma].url === t.url).map((a) => a.k))), [resultado, indice, repouso]);
+    // apontar para um tema mostra, antes de clicar, onde ele está na lei
+    const [previa, setPrevia] = useState<Set<number>[]>();
+    const espreita = (tema: string) => {
+        const i = indiceCarregado();
+        if (!i) return void aquece();
+        const {artigos} = pesquisa(i, tema);
+        setPrevia(repouso.trocos.map((t) => new Set(artigos.filter((a) => i.diplomas[a.diploma].url === t.url).map((a) => a.k))));
+    };
     const artigo = (t: number, k: number) => {
         const a = indiceCarregado()?.artigos.find((x) => x.k === k && indiceCarregado()!.diplomas[x.diploma].url === repouso.trocos[t].url);
         return a && {id: a.id, texto: [a.rotulo, a.epigrafe].filter(Boolean).join(": ")};
@@ -68,14 +76,18 @@ export function Inicio({repouso, procura, children}: {repouso: Faixa; procura: F
                 </form>
                 {!activa && (
                     <ul className="temas" aria-label="Temas para começar">
-                        {TEMAS.map((t) => <li key={t}><button type="button" onClick={() => escolhe(t)}>{t}</button></li>)}
+                        {TEMAS.map((t) => <li key={t}><button type="button" onClick={() => {
+                            setPrevia(undefined);
+                            escolhe(t);
+                        }} onPointerEnter={(e) => e.pointerType === "mouse" && espreita(t)} onPointerLeave={() => setPrevia(undefined)}
+                            onFocus={() => espreita(t)} onBlur={() => setPrevia(undefined)}>{t}</button></li>)}
                     </ul>
                 )}
-                <Friso nome="inicio" {...repouso} altura={ALTURA_INICIO} acesos={acesos} artigo={artigo} aoEntrar={aquece} className="inteiro">
-                    <Legenda trocos={repouso.trocos} largura={repouso.largura} acesos={acesos} activa={activa}/>
+                <Friso nome="inicio" {...repouso} altura={ALTURA_INICIO} acesos={acesos ?? previa} artigo={artigo} aoEntrar={aquece} className="inteiro">
+                    <Legenda trocos={repouso.trocos} largura={repouso.largura} acesos={acesos ?? previa} activa={activa}/>
                 </Friso>
                 {activa && (
-                    <Friso nome="procura" {...procura} altura={ALTURA_PROCURA} acesos={acesos} artigo={artigo} className="fita">
+                    <Friso nome="procura" {...procura} altura={ALTURA_PROCURA} acesos={acesos} artigo={artigo} className="fita" fita>
                         <Legenda trocos={procura.trocos} largura={procura.largura} acesos={acesos} activa/>
                     </Friso>
                 )}
