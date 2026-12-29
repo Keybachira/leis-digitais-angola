@@ -74,6 +74,8 @@ def linhas(caminho):
         t = open(caminho, encoding="utf8").read()
     for l in t.replace("\f", "\n").split("\n"):
         l = re.sub(r"\s+", " ", l).strip()
+        # "SECÇÃO I I" é "SECÇÃO II" com o numeral partido pela extracção
+        l = re.sub(r"^((?:T[ÍI]TULO|CAP[ÍI]TULO|SEC[ÇC][ÃA]O|SUBSEC[ÇC][ÃA]O) )([IVXLC]+(?: [IVXLC]+)+)$", lambda m: m[1] + m[2].replace(" ", ""), l)
         if l and not any(r.search(l) for r in RUIDO):
             yield l
 

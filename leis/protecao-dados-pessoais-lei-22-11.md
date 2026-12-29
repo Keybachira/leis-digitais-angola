@@ -1,16 +1,12 @@
 ---
 tipo: Lei
-titulo: "Lei de Protecção de Dados Pessoais"
+titulo: "Lei da Protecção de Dados Pessoais"
 numero: "Lei n.º 22/11"
 data_publicacao: "2011-06-17"
-estado: em vigor
+estado: por confirmar
 tema: [protecção de dados, privacidade]
-fonte_oficial: ""
-verificado_em: "2026-10-23"
+dr: "I Série, n.º 114"
+texto: em-falta
+revisto: false
+actualizado_em: "2026-12-29"
 ---
-
-## Texto integral
-
-### Artigo 1.º
-
-(Inserir o texto oficial, copiado do Diário da República.)
