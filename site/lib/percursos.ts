@@ -4,6 +4,7 @@ import type {Artigo, Diploma} from "./tipos";
 const D202 = "tecnologias-servicos-sociedade-informacao-dp-202-11";
 const D271 = "altera-regulamento-geral-comunicacoes-electronicas-dp-271-25";
 const D42 = "partilha-infra-estruturas-dp-42-22";
+const L22 = "protecao-dados-pessoais-lei-22-11";
 const L23 = "comunicacoes-electronicas-lei-23-11";
 
 export interface Percurso {
@@ -14,9 +15,9 @@ export interface Percurso {
 
 /** Só aponta para artigos. Não resume nem aconselha. */
 export const percursos: Percurso[] = [
-    {id: "app-ou-plataforma", nome: "Uma app ou plataforma", artigos: [[D202, [33, 35, 36, 42, 44, 63]]]},
-    {id: "loja-online", nome: "Uma loja online", artigos: [[D202, [35, 36, 55, 56, 57, 58, 61]]]},
-    {id: "newsletter-ou-campanha", nome: "Uma newsletter ou campanha", artigos: [[D202, [60, 61]], [L23, [15]]]},
+    {id: "app-ou-plataforma", nome: "Uma app ou plataforma", artigos: [[D202, [33, 35, 36, 42, 44, 63]], [L22, [12, 25, 30, 35]]]},
+    {id: "loja-online", nome: "Uma loja online", artigos: [[D202, [35, 36, 55, 56, 57, 58, 61]], [L22, [12, 25, 30, 35]]]},
+    {id: "newsletter-ou-campanha", nome: "Uma newsletter ou campanha", artigos: [[D202, [60, 61]], [L22, [19, 25]], [L23, [15]]]},
     {id: "dominio-ao", nome: "Um site com domínio .ao", artigos: [[D202, [37, 83, 84, 85]]]},
     {id: "alojamento-de-sites", nome: "Alojamento de sites", artigos: [[D202, [38, 42, 44]]]},
     {id: "rede-ou-operadora", nome: "Uma rede ou operadora", artigos: [[D271, [6, 9, 33, 46]], [D42, [7, 45]], [L23, [55, 57]]]},
