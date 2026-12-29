@@ -1,6 +1,6 @@
 import type {Metadata} from "next";
 import {Copiar} from "@/components/Copiar";
-import {REPO, SITIO} from "@/lib/sitio";
+import {SITIO} from "@/lib/sitio";
 
 export const metadata: Metadata = {
     title: "Ligar uma IA às leis",
@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     alternates: {canonical: "/para-ias"},
 };
 
-const INSTALAR = `npx skills add ${REPO.replace("https://github.com/", "")}`;
+const INSTALAR = `npx skills add ${SITIO}`;
 const PEDIDO = `Lê ${SITIO}/llms.txt e segue essas instruções. Quero criar uma loja online para Angola.`;
 
 function Comando({texto}: {texto: string}) {
