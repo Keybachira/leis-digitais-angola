@@ -1,5 +1,5 @@
 import type {Metadata} from "next";
-import Link from "next/link";
+import {Ir} from "@/components/Ir";
 
 export const metadata: Metadata = {title: "Página não encontrada"};
 
@@ -11,7 +11,7 @@ export default function NaoEncontrada() {
                 <p className="ident">O endereço pode ter mudado ou estar mal escrito.</p>
             </section>
             <main className="pagina prosa">
-                <p><Link href="/">Pesquisar por tema</Link> ou ver a <Link href="/#diplomas">lista de diplomas</Link>.</p>
+                <p><Ir href="/">Pesquisar por tema</Ir> ou ver a <Ir href="/#diplomas">lista de diplomas</Ir>.</p>
             </main>
         </>
     );

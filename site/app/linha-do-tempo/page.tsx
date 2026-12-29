@@ -1,5 +1,5 @@
 import type {Metadata} from "next";
-import Link from "next/link";
+import {Ir} from "@/components/Ir";
 import {Estado} from "@/components/Estado";
 import {Ligacoes} from "@/components/Ligacoes";
 import {diplomas, faz, sofre} from "@/lib/diplomas";
@@ -29,7 +29,7 @@ export default function LinhaDoTempo() {
                             {lista.map((d) => (
                                 <li key={d.slug} className={d.estado === "revogada" ? "revogado" : ""}>
                                     <time dateTime={d.data}>{data(d.data, false)}</time>
-                                    <h3><Link href={d.url} prefetch={false}>{unido(d.numero)}</Link></h3>
+                                    <h3><Ir href={d.url}>{unido(d.numero)}</Ir></h3>
                                     <p>{d.titulo}</p>
                                     <Estado estado={d.estado} numero={d.numero}/>
                                     <Ligacoes className="relacoes" ligacoes={[...faz(d), ...sofre(d)]}/>
