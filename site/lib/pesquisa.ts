@@ -13,8 +13,6 @@ interface Preparado {
     texto: string;
     efeito: string;
     numero: string;
-    daEpigrafe: Set<string>;
-    doTexto: Map<string, number>;
 }
 
 export interface Indice {
@@ -22,6 +20,9 @@ export interface Indice {
     artigos: Preparado[];
     /** palavra dobrada → [forma escrita, vezes] */
     vocabulario: Map<string, [string, number]>;
+    /** palavra dobrada → em que artigos está, e quantas vezes */
+    noTexto: Map<string, Map<number, number>>;
+    naEpigrafe: Map<string, Set<number>>;
 }
 
 export interface Resultado {
@@ -30,39 +31,58 @@ export interface Resultado {
     artigos: Preparado[];
 }
 
-function prepara(bruto: IndicePesquisa): Indice {
+const respira = () => new Promise<void>((r) => setTimeout(r));
+
+/** Prepara os textos aos poucos, para quem escreve não sentir. */
+async function prepara(bruto: IndicePesquisa): Promise<Indice> {
     const vocabulario: Indice["vocabulario"] = new Map();
+    const noTexto: Indice["noTexto"] = new Map();
+    const naEpigrafe: Indice["naEpigrafe"] = new Map();
     const dobradas = new Map<string, string>();
     const palavras = (s: string) => (s.match(PALAVRA) ?? []).map((p) => {
         let d = dobradas.get(p);
         if (d === undefined) dobradas.set(p, (d = dobra(p)));
         return [p, d] as const;
     });
+    const artigos: Preparado[] = [];
+    let inicio = performance.now();
+    for (const [diploma, k, id, rotulo, epigrafe, texto, efeito] of bruto.artigos) {
+        const i = artigos.length;
+        for (const [p, d] of palavras(texto)) {
+            let sitios = noTexto.get(d);
+            if (!sitios) noTexto.set(d, (sitios = new Map()));
+            sitios.set(i, (sitios.get(i) ?? 0) + 1);
+            const v = vocabulario.get(d);
+            if (v) v[1]++;
+            else vocabulario.set(d, [p.toLowerCase(), 1]);
+        }
+        for (const [, d] of palavras(epigrafe)) {
+            const sitios = naEpigrafe.get(d);
+            if (sitios) sitios.add(i);
+            else naEpigrafe.set(d, new Set([i]));
+        }
+        artigos.push({diploma, k, id, rotulo, epigrafe, texto, efeito, numero: rotulo.replace(/\D/g, "")});
+        if (performance.now() - inicio > 12) {
+            await respira();
+            inicio = performance.now();
+        }
+    }
     return {
-        vocabulario,
+        vocabulario, noTexto, naEpigrafe, artigos,
         diplomas: bruto.diplomas.map((d) => ({...d, palavras: palavras(`${d.numero} ${d.titulo} ${d.tema}`).map((p) => p[1])})),
-        artigos: bruto.artigos.map(([diploma, k, id, rotulo, epigrafe, texto, efeito]) => {
-            const doTexto = new Map<string, number>();
-            for (const [p, d] of palavras(texto)) {
-                doTexto.set(d, (doTexto.get(d) ?? 0) + 1);
-                const v = vocabulario.get(d);
-                if (v) v[1]++;
-                else vocabulario.set(d, [p.toLowerCase(), 1]);
-            }
-            return {
-                diploma, k, id, rotulo, epigrafe, texto, efeito,
-                numero: rotulo.replace(/\D/g, ""), daEpigrafe: new Set(palavras(epigrafe).map((p) => p[1])), doTexto,
-            };
-        }),
     };
 }
 
 let pedido: Promise<Indice> | null = null;
+let pronto: Indice | undefined;
+
+export const indiceCarregado = () => pronto;
 
 export function carrega(): Promise<Indice> {
     pedido ??= fetch("/indice-pesquisa.json")
         .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
         .then(prepara)
+        .then((i) => (pronto = i))
         .catch((e) => {
             pedido = null;
             throw e;
@@ -80,18 +100,26 @@ export function procura(indice: Indice, q: string): Resultado {
         : null;
     const pontuados: [Preparado, number][] = [];
 
-    for (const a of indice.artigos) {
+    // de cada termo às palavras que lhe respondem, e daí aos artigos
+    const porTermo = c.termos.map((t) => {
+        const vezes = new Map<number, number>();
+        const epigrafe = new Set<number>();
+        for (const [p, sitios] of indice.noTexto) if (responde(p, t)) for (const [i, n] of sitios) vezes.set(i, (vezes.get(i) ?? 0) + n);
+        for (const [p, sitios] of indice.naEpigrafe) if (responde(p, t)) for (const i of sitios) epigrafe.add(i);
+        return {vezes, epigrafe};
+    });
+
+    for (const [i, a] of indice.artigos.entries()) {
         if (c.artigo && a.numero !== c.artigo) continue;
         let pontos = 0;
         let noArtigo = !!c.artigo;
-        const todos = c.termos.every((t, i) => {
-            let vezes = 0;
-            for (const [p, n] of a.doTexto) if (responde(p, t)) vezes += n;
-            const naEpigrafe = [...a.daEpigrafe].some((p) => responde(p, t));
+        const todos = c.termos.every((t, j) => {
+            const vezes = porTermo[j].vezes.get(i) ?? 0;
+            const naEpigrafe = porTermo[j].epigrafe.has(i);
             const noNumero = a.numero === t;
             if (vezes || naEpigrafe || noNumero) noArtigo = true;
             pontos += (naEpigrafe ? 12 : 0) + (noNumero ? 10 : 0) + Math.min(vezes, 6);
-            return vezes || naEpigrafe || noNumero || doDiploma[a.diploma][i];
+            return vezes || naEpigrafe || noNumero || doDiploma[a.diploma][j];
         });
         if (!todos || !noArtigo) continue;
         if (frase?.test(dobra(a.epigrafe))) pontos += 25;
