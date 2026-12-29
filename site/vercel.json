@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "headers": [
+    { "source": "/dados/:caminho*", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }] }
+  ],
+  "redirects": [
+    { "source": "/regulamentos", "destination": "/#diplomas", "permanent": true },
+    { "source": "/regulamentos/:lei(.*-lei-\\d+-\\d+)", "destination": "/leis/:lei", "permanent": true }
+  ]
+}

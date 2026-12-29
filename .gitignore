@@ -44,3 +44,5 @@ site/next-env.d.ts
 # misc
 *.pem
 coverage/
+# Python
+__pycache__/
