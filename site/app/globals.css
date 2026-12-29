@@ -383,9 +383,10 @@ html:has(.fio) { scroll-padding-top: 84px; }
     .a-procurar .fita { margin-top: 14px; }
     .a-procurar .legenda { height: 56px; font-size: 13px; }
     .a-procurar .palavra { display: none; }
-    .a-procurar .legenda a { margin-left: -8px; padding-left: 10px; min-height: 52px; }
+    .a-procurar .legenda a { margin-left: -8px; padding-left: 10px; min-width: 44px; min-height: 52px; }
     .a-procurar .legenda b { font-size: 13px; }
     .a-procurar .legenda li:first-child a { padding-left: 16px; }
+    .a-procurar .legenda li:last-child a { padding-left: 20px; }
 
     .pagina { padding-top: 28px; }
     .resultados { padding-top: 18px; }
