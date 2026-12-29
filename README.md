@@ -22,7 +22,7 @@ O site é estático. No build, lê os ficheiros, valida a sequência dos artigos
 ## Ligar uma IA às leis
 
 ```bash
-npx skills add keybachira/leis-digitais-angola
+npx skills add https://leis-digitais-angola.vercel.app
 ```
 
 A skill lê os artigos em `/dados/` no site, cita-os com ligação e deixa um `LEIS.md` no projecto. Mais em [Ligar uma IA às leis](https://leis-digitais-angola.vercel.app/para-ias).
