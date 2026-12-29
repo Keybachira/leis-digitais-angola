@@ -2,7 +2,7 @@ import {diplomas} from "./diplomas";
 import type {Artigo, Diploma} from "./tipos";
 
 const D202 = "tecnologias-servicos-sociedade-informacao-dp-202-11";
-const D108 = "regulamento-geral-comunicacoes-electronicas-dp-108-16";
+const D271 = "altera-regulamento-geral-comunicacoes-electronicas-dp-271-25";
 const D42 = "partilha-infra-estruturas-dp-42-22";
 const L23 = "comunicacoes-electronicas-lei-23-11";
 
@@ -19,7 +19,7 @@ export const percursos: Percurso[] = [
     {id: "newsletter-ou-campanha", nome: "Uma newsletter ou campanha", artigos: [[D202, [60, 61]], [L23, [15]]]},
     {id: "dominio-ao", nome: "Um site com domínio .ao", artigos: [[D202, [37, 83, 84, 85]]]},
     {id: "alojamento-de-sites", nome: "Alojamento de sites", artigos: [[D202, [38, 42, 44]]]},
-    {id: "rede-ou-operadora", nome: "Uma rede ou operadora", artigos: [[D108, [6, 9, 33, 46]], [D42, [7, 45]], [L23, [55, 57]]]},
+    {id: "rede-ou-operadora", nome: "Uma rede ou operadora", artigos: [[D271, [6, 9, 33, 46]], [D42, [7, 45]], [L23, [55, 57]]]},
 ];
 
 export function artigosDe(p: Percurso): {diploma: Diploma; artigos: Artigo[]}[] {
