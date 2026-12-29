@@ -1,26 +1,24 @@
 import type {Metadata} from "next";
-import Link from "next/link";
 import {Inicio} from "@/components/Inicio";
 import {ListaDiplomas} from "@/components/ListaDiplomas";
+import {Percursos} from "@/components/Percursos";
 import {comTexto, diplomas} from "@/lib/diplomas";
-import {estadoLegivel} from "@/lib/formatar";
-import {percursos} from "@/lib/percursos";
-import {grelha} from "@/lib/sona";
+import {trocos} from "@/lib/friso";
+import {artigosDe, percursos} from "@/lib/percursos";
+import {ALTURA_INICIO, ALTURA_PROCURA} from "@/lib/sitio";
 
 export const metadata: Metadata = {alternates: {canonical: "/"}};
 
 export default function PaginaInicial() {
     return (
-        <Inicio desenhos={comTexto().map((d) => ({
-            url: d.url, numero: d.numero, titulo: d.tituloCurto, estado: estadoLegivel(d.estado, d.numero),
-            total: d.artigos.length, colunas: grelha(d.artigos.length).p,
-        }))}>
-            <main className="pagina inicio">
+        <Inicio repouso={trocos(comTexto(), ALTURA_INICIO)} procura={trocos(comTexto(), ALTURA_PROCURA)}>
+            <main className="inicio">
                 <section id="criar" aria-labelledby="t-criar">
                     <h2 id="t-criar">Estou a criar…</h2>
-                    <ul className="percursos">
-                        {percursos.map((p) => <li key={p.id}><Link href={`/criar/${p.id}`} prefetch={false}>{p.nome}</Link></li>)}
-                    </ul>
+                    <Percursos escolhas={percursos.map((p) => ({
+                        id: p.id, nome: p.nome,
+                        artigos: artigosDe(p).flatMap(({diploma: d, artigos}) => artigos.map((a) => ({url: `${d.url}#${a.id}`, numero: d.numero, rotulo: a.rotulo, epigrafe: a.epigrafe}))),
+                    }))}/>
                 </section>
                 <ListaDiplomas diplomas={diplomas().map(({url, pasta, numero, titulo, estado, data, texto}) => ({url, pasta, numero, titulo, estado, data, texto}))}/>
             </main>

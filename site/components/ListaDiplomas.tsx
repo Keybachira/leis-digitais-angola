@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import {Ir} from "@/components/Ir";
 import {useState} from "react";
 import {Estado} from "./Estado";
 import {ano, textoLegivel, unido} from "@/lib/formatar";
@@ -49,13 +49,15 @@ export function ListaDiplomas({diplomas}: {diplomas: LinhaDiploma[]}) {
             <ul className="diplomas">
                 {lista.map((d) => (
                     <li key={d.url}>
-                        <Link href={d.url} prefetch={false}>
-                            <span className="numero">{unido(d.numero)}</span>
-                            <span className="titulo">{d.titulo}</span>
+                        <Ir href={d.url}>
+                            <span className="cifra">{unido(d.numero.split(" ").at(-1)!)}</span>
+                            <span className="nome">
+                                <span className="titulo">{d.titulo}</span>
+                                <span className="numero">{d.numero.split(" n.º")[0]}, {ano(d.data)}</span>
+                            </span>
                             <Estado estado={d.estado} numero={d.numero}/>
-                            <span className="ano">{ano(d.data)}</span>
                             <span className={`texto ${d.texto}`}>{textoLegivel[d.texto]}</span>
-                        </Link>
+                        </Ir>
                     </li>
                 ))}
             </ul>
