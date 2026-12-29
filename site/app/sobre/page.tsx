@@ -1,6 +1,5 @@
 import type {Metadata} from "next";
-import Link from "next/link";
-import {Sona} from "@/components/Sona";
+import {Ir} from "@/components/Ir";
 import {comTexto, diplomas} from "@/lib/diplomas";
 import {REPO} from "@/lib/sitio";
 
@@ -54,19 +53,16 @@ export default function Sobre() {
                 </dl>
 
                 <h2 id="desenhos">Os desenhos</h2>
-                <div className="com-desenho">
                     <p>
                         Cada diploma tem um desenho inspirado nos <i lang="cjk">sona</i>, que os Chokwe do Leste de Angola traçam na areia
-                        com uma linha contínua à volta de uma grelha de pontos; aqui, cada ponto é um artigo. O crédito
+                        com uma linha contínua à volta de uma grelha de pontos; aqui, cada ponto é um artigo e cada capítulo muda o desenho. O crédito
                         da ideia é dessa tradição: estes são desenhos gerados por computador, não são sona tradicionais.
                     </p>
-                    <div className="amostra"><Sona total={textos[0].artigos.length}/></div>
-                </div>
 
                 <h2>Ajudar</h2>
                 <p>
                     Encontrou um erro ou tem o PDF de um diploma em falta? <a href={`${REPO}/issues`}>Avise no GitHub</a>. Os
-                    diplomas sem texto estão assinalados na <Link href="/#diplomas">lista</Link>.
+                    diplomas sem texto estão assinalados na <Ir href="/#diplomas">lista</Ir>.
                 </p>
             </main>
         </>
