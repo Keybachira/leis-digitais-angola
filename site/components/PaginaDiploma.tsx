@@ -1,13 +1,14 @@
 import type {Metadata} from "next";
-import Link from "next/link";
+import {Ir} from "@/components/Ir";
 import {Copiar} from "./Copiar";
 import {Estado} from "./Estado";
 import {Indice, type Grupo} from "./Indice";
 import {Ligacoes} from "./Ligacoes";
-import {SonaDiploma} from "./SonaDiploma";
+import {FrisoDiploma} from "./FrisoDiploma";
 import {AvisoDiploma, TextoDiploma} from "./TextoDiploma";
 import {diplomas, faz, porNumero, sofre} from "@/lib/diplomas";
 import {data, estadoLegivel, listaArtigos, maiuscula, nomeCompleto, unido} from "@/lib/formatar";
+import {alturaDe, trocos} from "@/lib/friso";
 import {REPO, SITIO} from "@/lib/sitio";
 import type {Diploma, Efeito} from "@/lib/tipos";
 
@@ -66,27 +67,27 @@ function gruposDe(d: Diploma): Grupo[] {
 }
 
 export function PaginaDiploma({d}: {d: Diploma}) {
-    const afectados = d.artigos.filter((a) => a.efeito).map((a): [number, Efeito] => [a.k, a.efeito!]);
-    const tem = (e: Efeito) => afectados.some((a) => a[1] === e);
+    const tem = (e: Efeito) => d.artigos.some((a) => a.efeito === e);
+    const altura = alturaDe(d.artigos.length);
     const pdf = d.pdf && `/pdf/${encodeURIComponent(d.pdf)}`;
     const relacoes = [...sofre(d), ...faz(d)];
     return (
         <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(jsonLd(d)).replace(/</g, "\\u003c")}}/>
-            <section className={`campo topo${d.artigos.length ? " com-sona" : ""}`} id="conteudo">
-                <div>
+            <section className={`campo topo diploma${d.artigos.length ? " com-friso" : ""}`} id="conteudo">
+                <div className="rosto">
+                    <p className="cifra"><span>{d.tipo}</span> <b>{unido(d.numero.split(" ").at(-1)!)}</b></p>
                     <h1>{d.titulo}</h1>
-                    <p className="ident">{unido(nomeCompleto(d))}</p>
                     <ul className="ficha">
                         <li><Estado estado={d.estado} numero={d.numero}/></li>
-                        <li>Publicad{d.tipo === "Lei" ? "a" : "o"} em {data(d.data)}{d.dr && `, Diário da República, ${unido(d.dr)}`}</li>
+                        <li>{data(d.data)}{d.dr && <>, Diário da República, {unido(d.dr)}</>}</li>
                         {d.revisto && d.verificadoEm && d.texto === "completo" && <li>Verificado em {data(d.verificadoEm)}</li>}
                         {pdf && <li><a href={pdf}>Abrir o PDF original</a></li>}
                     </ul>
                 </div>
                 {d.artigos.length > 0 && (
                     <figure>
-                        <SonaDiploma url={d.url} total={d.artigos.length} afectados={afectados}/>
+                        <FrisoDiploma nome={d.slug} troco={trocos([d], altura).trocos[0]} altura={altura}/>
                         <figcaption>
                             {d.artigos.length} artigos, um por ponto.
                             {tem("revogado") && <span className="chave revogado">revogado</span>}
@@ -103,7 +104,7 @@ export function PaginaDiploma({d}: {d: Diploma}) {
                         <Ligacoes className="relacoes" ligacoes={relacoes}/>
                         {d.texto !== "completo" && d.afectados.map((a) => {
                             const x = porNumero(a.por)!;
-                            return <p key={a.por}>{a.efeito === "alterado" ? "Alterado" : "Revogado"}: artigo {listaArtigos(a.artigos)}, pelo <Link href={x.url}>{unido(a.por)}</Link>.</p>;
+                            return <p key={a.por}>{a.efeito === "alterado" ? "Alterado" : "Revogado"}: artigo {listaArtigos(a.artigos)}, pelo <Ir href={x.url}>{unido(a.por)}</Ir>.</p>;
                         })}
                         {d.fonteEstado.length > 0 && (
                             <p>Fonte do estado: {d.fonteEstado.map((f, i) => <span key={f}>{i > 0 && ", "}<a href={f}>{new URL(f).hostname.replace("www.", "")}</a></span>)}. Falta confirmar no Diário da República.</p>

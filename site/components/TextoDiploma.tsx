@@ -2,57 +2,46 @@ import {citacao, comArtigo, nomeCompleto, pelo} from "@/lib/formatar";
 import {porNumero} from "@/lib/diplomas";
 import type {Artigo, Diploma} from "@/lib/tipos";
 
-function Titulo({nivel, ...p}: {nivel: number; id?: string; className?: string; children: React.ReactNode}) {
-    const H = `h${nivel}` as "h2" | "h3" | "h4";
-    return <H {...p}/>;
-}
+const e = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-export function AvisoArtigo({artigo}: {artigo: Artigo}) {
-    if (!artigo.efeito || !artigo.por) return null;
-    const autor = porNumero(artigo.por)!;
+function avisoArtigo(a: Artigo): string {
+    if (!a.efeito || !a.por) return "";
+    const autor = porNumero(a.por)!;
     const [prep] = pelo(autor.numero).split(" ");
-    return (
-        <p className={`aviso ${artigo.efeito}`}>
-            <b>{artigo.efeito === "revogado" ? "Revogado" : "Alterado"}</b> {prep} <a href={autor.url}>{nomeCompleto(autor)}</a>.
-            {artigo.efeito === "alterado" ? " O texto abaixo é o anterior à alteração." : " O texto abaixo é o que existia antes da revogação."}
-        </p>
-    );
+    return `<p class="aviso ${a.efeito}"><b>${a.efeito === "revogado" ? "Revogado" : "Alterado"}</b> ${prep} <a href="${autor.url}">${e(nomeCompleto(autor))}</a>.`
+        + `${a.efeito === "alterado" ? " O texto abaixo é o anterior à alteração." : " O texto abaixo é o que existia antes da revogação."}</p>`;
 }
 
+/**
+ * O texto da lei vai como HTML já feito. Não muda depois de chegar, e assim o browser não tem de
+ * voltar a percorrer milhares de elementos em React antes de a página responder.
+ */
 export function TextoDiploma({d}: {d: Diploma}) {
-    const temPartes = d.elementos.some((e) => e.tipo === "parte");
-    const base = temPartes ? 3 : 2;
+    return <div className="texto-lei" dangerouslySetInnerHTML={{__html: emHtml(d)}}/>;
+}
+
+function emHtml(d: Diploma): string {
+    const base = d.elementos.some((x) => x.tipo === "parte") ? 3 : 2;
     let dentroDeDivisao = false;
-    return d.elementos.map((e, i) => {
-        if (e.tipo === "parte") {
+    return d.elementos.map((x) => {
+        if (x.tipo === "parte") {
             dentroDeDivisao = false;
-            return <h2 key={i} id={e.id} className="parte">{e.texto.charAt(0) + e.texto.slice(1)}</h2>;
+            return `<h2 id="${x.id}" class="parte">${e(x.texto)}</h2>`;
         }
-        if (e.tipo === "divisao") {
+        if (x.tipo === "divisao") {
             dentroDeDivisao = true;
-            const [nome, ...resto] = e.texto.split(" — ");
-            return <Titulo key={i} nivel={base} id={e.id} className={`divisao n${e.nivel}`}><span>{nome}</span> {resto.join(" — ")}</Titulo>;
+            const [nome, ...resto] = x.texto.split(" — ");
+            return `<h${base} id="${x.id}" class="divisao n${x.nivel}"><span>${e(nome)}</span> ${e(resto.join(" — "))}</h${base}>`;
         }
-        if (e.tipo === "assinatura") {
-            return <div key={i} className="assinatura">{e.linhas.map((l) => <p key={l}>{l}</p>)}</div>;
-        }
-        const a = e.artigo;
-        return (
-            <article key={i} id={a.id} className="artigo" data-k={a.k} data-dica={[a.rotulo, a.epigrafe].filter(Boolean).join(": ")}>
-                <Titulo nivel={dentroDeDivisao ? base + 1 : base}><span>{a.rotulo}</span> {a.epigrafe}</Titulo>
-                <AvisoArtigo artigo={a}/>
-                <div className="corpo">
-                    {a.blocos.map((b, j) => (
-                        <p key={j} className={b.tipo}>{b.marca && <><span className="marca-item">{b.marca}</span> </>}{b.texto}</p>
-                    ))}
-                </div>
-                <div className="accoes">
-                    <button type="button" data-citar={citacao(d, a.rotulo, a.noDecreto)} aria-label={`Copiar citação do ${a.rotulo}`}>Copiar citação</button>
-                    <button type="button" data-ligar={a.id} aria-label={`Copiar ligação para o ${a.rotulo}`}>Copiar ligação</button>
-                </div>
-            </article>
-        );
-    });
+        if (x.tipo === "assinatura") return `<div class="assinatura">${x.linhas.map((l) => `<p>${e(l)}</p>`).join("")}</div>`;
+        const a = x.artigo;
+        const n = dentroDeDivisao ? base + 1 : base;
+        return `<article id="${a.id}" class="artigo" data-k="${a.k}" data-dica="${e([a.rotulo, a.epigrafe].filter(Boolean).join(": "))}">`
+            + `<h${n}><span>${a.rotulo}</span> ${e(a.epigrafe)}</h${n}>${avisoArtigo(a)}<div class="corpo">`
+            + a.blocos.map((b) => `<p class="${b.tipo}">${b.marca ? `<span class="marca-item">${b.marca}</span> ` : ""}${e(b.texto)}</p>`).join("")
+            + `</div><div class="accoes"><button type="button" data-citar="${e(citacao(d, a.rotulo, a.noDecreto))}" aria-label="Copiar citação do ${a.rotulo}">Copiar citação</button>`
+            + `<button type="button" data-ligar="${a.id}" aria-label="Copiar ligação para o ${a.rotulo}">Copiar ligação</button></div></article>`;
+    }).join("");
 }
 
 /** Aviso do topo: diz quem alterou ou revogou, com ligação. */
