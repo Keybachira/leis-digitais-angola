@@ -1,7 +1,7 @@
 "use client";
 
 import {Ir} from "@/components/Ir";
-import {useState} from "react";
+import {useState, ViewTransition} from "react";
 import {Estado} from "./Estado";
 import {ano, textoLegivel, unido} from "@/lib/formatar";
 import type {DiplomaMeta} from "@/lib/tipos";
@@ -50,7 +50,7 @@ export function ListaDiplomas({diplomas}: {diplomas: LinhaDiploma[]}) {
                 {lista.map((d) => (
                     <li key={d.url}>
                         <Ir href={d.url}>
-                            <span className="cifra">{unido(d.numero.split(" ").at(-1)!)}</span>
+                            <ViewTransition name={`numero-${d.url.split("/").at(-1)}`} share="numero" default="none"><span className="cifra">{unido(d.numero.split(" ").at(-1)!)}</span></ViewTransition>
                             <span className="nome">
                                 <span className="titulo">{d.titulo}</span>
                                 <span className="numero">{d.numero.split(" n.º")[0]}, {ano(d.data)}</span>

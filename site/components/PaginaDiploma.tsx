@@ -1,9 +1,11 @@
 import type {Metadata} from "next";
+import {ViewTransition} from "react";
 import {Ir} from "@/components/Ir";
 import {Copiar} from "./Copiar";
 import {Estado} from "./Estado";
 import {Indice, type Grupo} from "./Indice";
 import {Ligacoes} from "./Ligacoes";
+import {FioLeitura} from "./FioLeitura";
 import {FrisoDiploma} from "./FrisoDiploma";
 import {AvisoDiploma, TextoDiploma} from "./TextoDiploma";
 import {diplomas, faz, porNumero, sofre} from "@/lib/diplomas";
@@ -69,6 +71,7 @@ function gruposDe(d: Diploma): Grupo[] {
 export function PaginaDiploma({d}: {d: Diploma}) {
     const tem = (e: Efeito) => d.artigos.some((a) => a.efeito === e);
     const altura = alturaDe(d.artigos.length);
+    const troco = trocos([d], altura).trocos[0];
     const pdf = d.pdf && `/pdf/${encodeURIComponent(d.pdf)}`;
     const relacoes = [...sofre(d), ...faz(d)];
     return (
@@ -76,7 +79,7 @@ export function PaginaDiploma({d}: {d: Diploma}) {
             <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(jsonLd(d)).replace(/</g, "\\u003c")}}/>
             <section className={`campo topo diploma${d.artigos.length ? " com-friso" : ""}`} id="conteudo">
                 <div className="rosto">
-                    <p className="cifra"><span>{d.tipo}</span> <b>{unido(d.numero.split(" ").at(-1)!)}</b></p>
+                    <p className="cifra"><span>{d.tipo}</span> <ViewTransition name={`numero-${d.slug}`} share="numero" default="none"><b>{unido(d.numero.split(" ").at(-1)!)}</b></ViewTransition></p>
                     <h1>{d.titulo}</h1>
                     <ul className="ficha">
                         <li><Estado estado={d.estado} numero={d.numero}/></li>
@@ -87,7 +90,7 @@ export function PaginaDiploma({d}: {d: Diploma}) {
                 </div>
                 {d.artigos.length > 0 && (
                     <figure>
-                        <FrisoDiploma nome={d.slug} troco={trocos([d], altura).trocos[0]} altura={altura}/>
+                        <FrisoDiploma nome={d.slug} troco={troco} altura={altura}/>
                         <figcaption>
                             {d.artigos.length} artigos, um por ponto.
                             {tem("revogado") && <span className="chave revogado">revogado</span>}
@@ -96,6 +99,7 @@ export function PaginaDiploma({d}: {d: Diploma}) {
                     </figure>
                 )}
             </section>
+            {d.artigos.length > 0 && <FioLeitura troco={troco}/>}
             <div className={`leitor${d.artigos.length ? "" : " sem-texto"}`}>
                 {d.artigos.length > 0 && <Indice url={d.url} grupos={gruposDe(d)}/>}
                 <main className="leitura" id="texto">
