@@ -10,7 +10,7 @@ export function Ligacoes({ligacoes, className}: {ligacoes: Ligacao[]; className?
             {ligacoes.map((l) => (
                 <li key={l.antes + l.nome}>
                     {l.antes.charAt(0).toUpperCase() + l.antes.slice(1)}
-                    {l.url ? <Link href={l.url}>{unido(l.nome)}</Link> : unido(l.nome)}
+                    {l.url ? <Link href={l.url} prefetch={false}>{unido(l.nome)}</Link> : unido(l.nome)}
                 </li>
             ))}
         </ul>

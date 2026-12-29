@@ -41,6 +41,8 @@ export function Indice({url, grupos}: {url: string; grupos: Grupo[]}) {
     const {indice, resultado, falhou} = usePesquisa(q);
     const [actual, setActual] = useState("");
     const painel = useRef<HTMLDialogElement>(null);
+    // o painel só se monta quando é aberto pela primeira vez
+    const [montado, setMontado] = useState(false);
     const achados = resultado && new Set(resultado.artigos.filter((a) => indice!.diplomas[a.diploma].url === url).map((a) => a.id));
     const chave = resultado ? resultado.consulta.termos.join(" ") : "";
 
@@ -80,11 +82,14 @@ export function Indice({url, grupos}: {url: string; grupos: Grupo[]}) {
     return (
         <>
             <aside className="indice" aria-label="Índice do diploma">{conteudo("lado")}</aside>
-            <button type="button" className="abre-indice" onClick={() => painel.current?.showModal()}>Índice</button>
+            <button type="button" className="abre-indice" onClick={() => {
+                setMontado(true);
+                painel.current?.showModal();
+            }}>Índice</button>
             <dialog ref={painel} className="painel-indice" aria-label="Índice do diploma" onClick={(e) => e.target === e.currentTarget && painel.current?.close()}>
                 <div className="miolo">
                     <button type="button" className="fecha" onClick={() => painel.current?.close()}>Fechar</button>
-                    {conteudo("painel")}
+                    {montado && conteudo("painel")}
                 </div>
             </dialog>
         </>

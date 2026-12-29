@@ -19,7 +19,7 @@ export default function PaginaInicial() {
                 <section id="criar" aria-labelledby="t-criar">
                     <h2 id="t-criar">Estou a criar…</h2>
                     <ul className="percursos">
-                        {percursos.map((p) => <li key={p.id}><Link href={`/criar/${p.id}`}>{p.nome}</Link></li>)}
+                        {percursos.map((p) => <li key={p.id}><Link href={`/criar/${p.id}`} prefetch={false}>{p.nome}</Link></li>)}
                     </ul>
                 </section>
                 <ListaDiplomas diplomas={diplomas().map(({url, pasta, numero, titulo, estado, data, texto}) => ({url, pasta, numero, titulo, estado, data, texto}))}/>

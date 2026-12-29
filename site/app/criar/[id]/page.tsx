@@ -33,7 +33,7 @@ export default async function PaginaPercurso({params}: Props) {
                 <h1>Estou a criar {percurso.nome.charAt(0).toLowerCase() + percurso.nome.slice(1)}</h1>
                 <nav aria-label="Outras escolhas">
                     <ul className="temas">
-                        {percursos.map((p) => <li key={p.id}><Link href={`/criar/${p.id}`} aria-current={p.id === id ? "page" : undefined}>{p.nome}</Link></li>)}
+                        {percursos.map((p) => <li key={p.id}><Link href={`/criar/${p.id}`} prefetch={false} aria-current={p.id === id ? "page" : undefined}>{p.nome}</Link></li>)}
                     </ul>
                 </nav>
             </section>
@@ -41,7 +41,7 @@ export default async function PaginaPercurso({params}: Props) {
                 <p className="entrada">Artigos a ler, com a primeira frase do texto oficial. A lista é um ponto de partida: não esgota a lei nem é aconselhamento jurídico.</p>
                 {artigosDe(percurso).map(({diploma: d, artigos}) => (
                     <section key={d.slug} className="grupo-percurso" aria-label={d.numero}>
-                        <h2><Link href={d.url}>{unido(d.numero)}</Link> <span>{d.titulo}</span></h2>
+                        <h2><Link href={d.url} prefetch={false}>{unido(d.numero)}</Link> <span>{d.titulo}</span></h2>
                         <ol className="lista-resultados">
                             {artigos.map((a) => (
                                 <li key={a.id}>
@@ -56,7 +56,7 @@ export default async function PaginaPercurso({params}: Props) {
                         </ol>
                     </section>
                 ))}
-                <p className="nota-dados">Se trata dados pessoais, veja também a <Link href={dados.url}>{unido(dados.numero)}</Link>. {textoLegivel[dados.texto]} neste site.</p>
+                <p className="nota-dados">Se trata dados pessoais, veja também a <Link href={dados.url} prefetch={false}>{unido(dados.numero)}</Link>. {textoLegivel[dados.texto]} neste site.</p>
             </main>
         </>
     );

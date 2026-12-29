@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {citacao, comArtigo, nomeCompleto, pelo} from "@/lib/formatar";
 import {porNumero} from "@/lib/diplomas";
 import type {Artigo, Diploma} from "@/lib/tipos";
@@ -14,7 +13,7 @@ export function AvisoArtigo({artigo}: {artigo: Artigo}) {
     const [prep] = pelo(autor.numero).split(" ");
     return (
         <p className={`aviso ${artigo.efeito}`}>
-            <b>{artigo.efeito === "revogado" ? "Revogado" : "Alterado"}</b> {prep} <Link href={autor.url} prefetch={false}>{nomeCompleto(autor)}</Link>.
+            <b>{artigo.efeito === "revogado" ? "Revogado" : "Alterado"}</b> {prep} <a href={autor.url}>{nomeCompleto(autor)}</a>.
             {artigo.efeito === "alterado" ? " O texto abaixo é o anterior à alteração." : " O texto abaixo é o que existia antes da revogação."}
         </p>
     );

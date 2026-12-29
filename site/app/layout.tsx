@@ -1,5 +1,6 @@
 import type {Metadata, Viewport} from "next";
 import {Literata, Schibsted_Grotesk} from "next/font/google";
+import {Arranque} from "@/components/Arranque";
 import {Cabecalho} from "@/components/Cabecalho";
 import {Rodape} from "@/components/Rodape";
 import {SITIO} from "@/lib/sitio";
@@ -30,8 +31,9 @@ export const viewport: Viewport = {
 
 export default function RootLayout({children}: {children: React.ReactNode}) {
     return (
-        <html lang="pt-AO" className={`${interface_.variable} ${leitura.variable}`}>
+        <html lang="pt-AO" className={`arranque ${interface_.variable} ${leitura.variable}`}>
             <body>
+                <Arranque/>
                 <Cabecalho/>
                 {children}
                 <Rodape/>

@@ -15,13 +15,13 @@ export function Cabecalho() {
     const caminho = usePathname();
     const menu = useRef<HTMLElement>(null);
     const ligacoes = LIGACOES.map(([href, nome]) => (
-        <Link key={href} href={href} aria-current={caminho === href ? "page" : undefined}
+        <Link key={href} href={href} prefetch={false} aria-current={caminho === href ? "page" : undefined}
               onClick={() => menu.current?.matches(":popover-open") && menu.current.hidePopover()}>{nome}</Link>
     ));
     return (
         <header className="cabecalho">
             <a className="saltar" href="#conteudo">Saltar para o conteúdo</a>
-            <Link className="marca" href="/">
+            <Link className="marca" href="/" prefetch={false}>
                 {/* eslint-disable-next-line @next/next/no-img-element -- export estático, já optimizada */}
                 <img src="/logo.webp" alt="" width={86} height={112}/>
                 <span>Leis Digitais de Angola<small>Projecto independente</small></span>
