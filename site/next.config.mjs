@@ -1,1 +1,4 @@
-export default { output: "export" };
+/** @type {import("next").NextConfig} */
+const config = {output: "export"};
+
+export default config;

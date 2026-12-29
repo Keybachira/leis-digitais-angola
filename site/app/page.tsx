@@ -1,21 +1,29 @@
-import {Header} from "@/components/Header";
-import {Brand} from "@/components/Brand";
-import {Footer} from "@/components/Footer";
-import {Explorador} from "@/components/Explorador";
-import {listarLeisMeta} from "@/lib/leis";
+import type {Metadata} from "next";
+import Link from "next/link";
+import {Inicio} from "@/components/Inicio";
+import {ListaDiplomas} from "@/components/ListaDiplomas";
+import {comTexto, diplomas} from "@/lib/diplomas";
+import {estadoLegivel} from "@/lib/formatar";
+import {percursos} from "@/lib/percursos";
+import {grelha} from "@/lib/sona";
 
-export default function Home() {
-    const leis = listarLeisMeta();
-    const actualizado = new Date().toISOString().slice(0, 10);
+export const metadata: Metadata = {alternates: {canonical: "/"}};
 
+export default function PaginaInicial() {
     return (
-        <>
-            <Header/>
-            <div className="wrap">
-                <Brand/>
-                <Explorador leis={leis} actualizado={actualizado}/>
-            </div>
-            <Footer/>
-        </>
+        <Inicio desenhos={comTexto().map((d) => ({
+            url: d.url, numero: d.numero, titulo: d.tituloCurto, estado: estadoLegivel(d.estado, d.numero),
+            total: d.artigos.length, colunas: grelha(d.artigos.length).p,
+        }))}>
+            <main className="pagina inicio">
+                <section id="criar" aria-labelledby="t-criar">
+                    <h2 id="t-criar">Estou a criar…</h2>
+                    <ul className="percursos">
+                        {percursos.map((p) => <li key={p.id}><Link href={`/criar/${p.id}`}>{p.nome}</Link></li>)}
+                    </ul>
+                </section>
+                <ListaDiplomas diplomas={diplomas().map(({url, pasta, numero, titulo, estado, data, texto}) => ({url, pasta, numero, titulo, estado, data, texto}))}/>
+            </main>
+        </Inicio>
     );
 }

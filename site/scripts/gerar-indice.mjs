@@ -1,53 +1,27 @@
-import fs from "fs";
-import path from "path";
+// Corre antes do build: escreve o indice.json do repositório e copia para o site os PDFs citados nas fichas.
+import fs from "node:fs";
+import path from "node:path";
 import matter from "gray-matter";
 
-// Reusa a mesma lógica de leitura do repositório (raiz do site é site/, raiz do repo é ..)
 const raiz = path.join(process.cwd(), "..");
-const pastas = [
-  { dir: "leis", tipo: "Lei" },
-  { dir: "regulamentos", tipo: "Regulamento" },
-];
+const destino = path.join(process.cwd(), "public", "pdf");
+fs.rmSync(destino, {recursive: true, force: true});
+fs.mkdirSync(destino, {recursive: true});
 
-function texto(v) {
-  if (v instanceof Date) return v.toISOString().slice(0, 10);
-  return v == null ? "" : String(v);
-}
+const texto = (v) => (v instanceof Date ? v.toISOString().slice(0, 10) : v);
 
-const itens = pastas.flatMap(({ dir, tipo }) => {
-  const pasta = path.join(raiz, dir);
-  if (!fs.existsSync(pasta)) return [];
-  return fs
-    .readdirSync(pasta)
-    .filter((f) => f.endsWith(".md"))
-    .map((f) => {
-      const { data, content } = matter.read(path.join(pasta, f));
-      return {
-        slug: f.replace(".md", ""),
-        tipo: texto(data.tipo) || tipo,
-        titulo: texto(data.titulo),
-        numero: texto(data.numero),
-        data_publicacao: texto(data.data_publicacao),
-        estado: texto(data.estado) || "em vigor",
-        tema: Array.isArray(data.tema) ? data.tema.map(String) : [],
-        fonte_oficial: texto(data.fonte_oficial) || undefined,
-        verificado_em: texto(data.verificado_em) || undefined,
-        conteudo: content,
-        ficheiro: `${dir}/${f}`,
-      };
-    });
-});
+const diplomas = ["leis", "regulamentos"].flatMap((pasta) =>
+    fs.readdirSync(path.join(raiz, pasta)).filter((f) => f.endsWith(".md")).map((f) => {
+        const {data, content} = matter(fs.readFileSync(path.join(raiz, pasta, f), "utf8"));
+        if (data.pdf) fs.copyFileSync(path.join(raiz, "dados-brutos", data.pdf), path.join(destino, data.pdf));
+        return {
+            ficheiro: `${pasta}/${f}`,
+            ...Object.fromEntries(Object.entries(data).map(([k, v]) => [k, texto(v)])),
+            artigos: (content.match(/^### Artigo /gm) ?? []).length,
+        };
+    }),
+).sort((a, b) => b.data_publicacao.localeCompare(a.data_publicacao) || a.ficheiro.localeCompare(b.ficheiro));
 
-itens.sort((a, b) => String(b.data_publicacao).localeCompare(String(a.data_publicacao)));
-
-const saida = {
-  actualizado_em: new Date().toISOString().slice(0, 10),
-  total: itens.length,
-  leis: itens,
-};
-
-fs.writeFileSync(
-  path.join(raiz, "indice.json"),
-  JSON.stringify(saida, null, 2)
-);
-console.log(`indice.json gerado com ${itens.length} documentos`);
+const actualizado = diplomas.map((d) => d.actualizado_em).sort().at(-1);
+fs.writeFileSync(path.join(raiz, "indice.json"), JSON.stringify({actualizado_em: actualizado, total: diplomas.length, diplomas}, null, 2) + "\n");
+console.log(`indice.json: ${diplomas.length} diplomas, ${fs.readdirSync(destino).length} PDFs copiados`);

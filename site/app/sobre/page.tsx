@@ -1,77 +1,74 @@
-import {Header} from "@/components/Header";
-import {Brand} from "@/components/Brand";
-import {Footer} from "@/components/Footer";
-import {listarLeisMeta} from "@/lib/leis";
+import type {Metadata} from "next";
+import Link from "next/link";
+import {Sona} from "@/components/Sona";
+import {comTexto, diplomas} from "@/lib/diplomas";
+import {REPO} from "@/lib/sitio";
 
-export default function SobrePage() {
-    const leis = listarLeisMeta();
-    const leisVigor = leis.filter((l) => l.estado === "em vigor");
-    const totalLeis = leis.filter((l) => l.tipo === "Lei").length;
-    const totalRegulamentos = leis.filter((l) => l.tipo === "Regulamento").length;
+export const metadata: Metadata = {
+    title: "Sobre o projecto",
+    description: "O que é o Leis Digitais de Angola, de onde vêm os textos, o que significa cada estado e o que são os desenhos inspirados nos sona Chokwe.",
+    alternates: {canonical: "/sobre"},
+};
 
+export default function Sobre() {
+    const textos = comTexto();
+    const artigos = textos.reduce((s, d) => s + d.artigos.length, 0);
     return (
         <>
-            <Header />
-            <div className="wrap">
-                <Brand />
-                <section className="hero">
-                    <div>
-                        <h1>Sobre o projecto</h1>
-                        <p>
-                            O &quot;Leis Digitais de Angola&quot; é um repositório aberto e independente que cataloga a
-                            legislação angolana relativa a tecnologias digitais: protecção de dados pessoais,
-                            comunicações electrónicas, cibercriminalidade e áreas conexas.
-                        </p>
-                    </div>
-                </section>
+            <section className="campo topo" id="conteudo">
+                <h1>Encontrar o artigo certo não devia exigir um curso de Direito</h1>
+            </section>
+            <main className="pagina prosa">
+                <p className="entrada">
+                    O Leis Digitais de Angola junta num só sítio as leis e os decretos que se aplicam a quem cria, vende ou
+                    comunica pela Internet em Angola. Pesquise por tema e leia o texto oficial, artigo a artigo.
+                </p>
+                <p>
+                    Hoje há {diplomas().length} diplomas catalogados. {textos.length} têm o texto completo, num total de {artigos} artigos;
+                    os outros têm ficha e, quando existe, o PDF original.
+                </p>
 
-                <section style={{marginTop: "48px"}}>
-                    <h2>Estatísticas</h2>
-                    <div className="stats">
-                        <div className="st">
-                            <div><b>{leis.length}</b><small>documentos catalogados</small></div>
-                        </div>
-                        <div className="st">
-                            <div><b>{leisVigor.length}</b><small>em vigor</small></div>
-                        </div>
-                        <div className="st">
-                            <div><b>{totalLeis}</b><small>leis</small></div>
-                        </div>
-                        <div className="st">
-                            <div><b>{totalRegulamentos}</b><small>regulamentos</small></div>
-                        </div>
-                    </div>
-                </section>
+                <h2>Um projecto independente</h2>
+                <p>
+                    Este site não pertence ao Governo nem ao Diário da República. Mostra o texto da lei e aponta para os
+                    artigos, mas não os interpreta nem dá aconselhamento jurídico. Antes de tomar uma decisão, confirme
+                    no original e fale com um jurista.
+                </p>
 
-                <section style={{marginTop: "48px"}}>
-                    <h2>Como funciona</h2>
+                <h2>De onde vêm os textos</h2>
+                <p>
+                    Cada texto é extraído do PDF publicado, sem correcções: se o original tem uma gralha, ela fica. Enquanto
+                    ninguém o comparar com o PDF, a página avisa que está por rever.
+                </p>
+
+                <h2>O que quer dizer cada estado</h2>
+                <dl>
+                    <dt>Vigência por confirmar</dt>
+                    <dd>Não temos uma fonte que garanta que o diploma continua em vigor. Não quer dizer que tenha deixado de estar.</dd>
+                    <dt>Em vigor</dt>
+                    <dd>Há uma fonte que o confirma, indicada na página.</dd>
+                    <dt>Alterado</dt>
+                    <dd>Outro diploma mudou ou revogou alguns artigos. Os artigos afectados têm um aviso.</dd>
+                    <dt>Revogado</dt>
+                    <dd>Outro diploma substituiu-o. Fica no site para consulta.</dd>
+                </dl>
+
+                <h2 id="desenhos">Os desenhos</h2>
+                <div className="com-desenho">
                     <p>
-                        Os documentos são extraídos de ficheiros Markdown com frontmatter YAML, organizados nas
-                        pastas <code>leis/</code> e <code>regulamentos/</code> do repositório. O site é gerado
-                        estaticamente com Next.js e pode ser hospedado em qualquer serviço de alojamento estático.
+                        Cada diploma tem um desenho inspirado nos <i lang="cjk">sona</i>, que os Chokwe do Leste de Angola traçam na areia
+                        com uma linha contínua à volta de uma grelha de pontos; aqui, cada ponto é um artigo. O crédito
+                        da ideia é dessa tradição: estes são desenhos gerados por computador, não são sona tradicionais.
                     </p>
-                    <h3 style={{marginTop: "24px"}}>Estado dos documentos</h3>
-                    <ul>
-                        <li><strong>Em vigor:</strong> diploma actualmente aplicável.</li>
-                        <li><strong>Alterada:</strong> diploma que sofreu alterações posteriores.</li>
-                        <li><strong>Revogada:</strong> diploma que deixou de produzir efeitos.</li>
-                    </ul>
-                </section>
+                    <div className="amostra"><Sona total={textos[0].artigos.length}/></div>
+                </div>
 
-                <section style={{marginTop: "48px"}}>
-                    <h2>Colaborar</h2>
-                    <p>
-                        Este é um projecto de código aberto. Pode sugerir correções, adicionar novos diplomas ou
-                        reportar imprecisões abrindo uma <a href="https://github.com/keybachira/leis-digitais-angola/issues">issue no GitHub</a>
-                        ou enviando um pull request.
-                    </p>
-                    <p style={{marginTop: "16px"}}>
-                        <strong>Importante:</strong> este portal não substitui o Diário da República nem serve de
-                        aconselhamento jurídico. Confirme sempre o texto na fonte oficial.
-                    </p>
-                </section>
-            </div>
-            <Footer />
+                <h2>Ajudar</h2>
+                <p>
+                    Encontrou um erro ou tem o PDF de um diploma em falta? <a href={`${REPO}/issues`}>Avise no GitHub</a>. Os
+                    diplomas sem texto estão assinalados na <Link href="/#diplomas">lista</Link>.
+                </p>
+            </main>
         </>
     );
 }

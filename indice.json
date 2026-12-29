@@ -1,51 +1,363 @@
 {
-  "actualizado_em": "2026-10-23",
-  "total": 3,
-  "leis": [
+  "actualizado_em": "2026-12-29",
+  "total": 15,
+  "diplomas": [
     {
-      "slug": "redes-sistemas-informaticos-lei-7-17",
+      "ficheiro": "regulamentos/assinatura-electronica-certificacao-digital-dlp-14-26.md",
+      "tipo": "Decreto Legislativo Presidencial",
+      "titulo": "Regime Jurídico da Assinatura Electrónica e da Certificação Digital",
+      "numero": "Decreto Legislativo Presidencial n.º 14/26",
+      "data_publicacao": "2026-10-29",
+      "estado": "por confirmar",
+      "tema": [
+        "assinatura electrónica",
+        "certificação digital"
+      ],
+      "texto": "em-falta",
+      "revisto": false,
+      "actualizado_em": "2026-12-29",
+      "relacoes": [
+        {
+          "tipo": "revoga",
+          "alvo": "tecnologias-servicos-sociedade-informacao-dp-202-11"
+        }
+      ],
+      "artigos": 0
+    },
+    {
+      "ficheiro": "leis/ciberseguranca-lei-9-26.md",
+      "tipo": "Lei",
+      "titulo": "Lei da Cibersegurança",
+      "numero": "Lei n.º 9/26",
+      "data_publicacao": "2026-09-28",
+      "estado": "por confirmar",
+      "tema": [
+        "cibersegurança"
+      ],
+      "texto": "em-falta",
+      "revisto": false,
+      "actualizado_em": "2026-12-29",
+      "relacoes": [
+        {
+          "tipo": "revoga",
+          "alvo": "redes-sistemas-informaticos-lei-7-17"
+        }
+      ],
+      "artigos": 0
+    },
+    {
+      "ficheiro": "regulamentos/altera-regulamento-geral-comunicacoes-electronicas-dp-271-25.md",
+      "tipo": "Decreto Presidencial",
+      "titulo": "Alteração e republicação do Regulamento Geral das Comunicações Electrónicas",
+      "numero": "Decreto Presidencial n.º 271/25",
+      "data_publicacao": "2025-12-29",
+      "estado": "por confirmar",
+      "tema": [
+        "comunicações electrónicas",
+        "operadores"
+      ],
+      "dr": "I Série, n.º 243",
+      "pdf": "Decreto-Presidencial-n-271_25_de_29.12_Republica-o-RGCE.pdf",
+      "texto": "so-pdf",
+      "revisto": false,
+      "actualizado_em": "2026-12-29",
+      "relacoes": [
+        {
+          "tipo": "altera",
+          "alvo": "regulamento-geral-comunicacoes-electronicas-dp-108-16"
+        },
+        {
+          "tipo": "republica",
+          "alvo": "regulamento-geral-comunicacoes-electronicas-dp-108-16"
+        }
+      ],
+      "artigos": 0
+    },
+    {
+      "ficheiro": "regulamentos/conselho-nacional-ciberseguranca-dp-258-25.md",
+      "tipo": "Decreto Presidencial",
+      "titulo": "Conselho Nacional de Cibersegurança e respectivo Regimento",
+      "numero": "Decreto Presidencial n.º 258/25",
+      "data_publicacao": "2025-12-03",
+      "estado": "por confirmar",
+      "tema": [
+        "cibersegurança"
+      ],
+      "dr": "I Série, n.º 227",
+      "pdf": "doc-2025-12-04T195228.491-1-3.pdf",
+      "texto": "so-pdf",
+      "revisto": false,
+      "actualizado_em": "2026-12-29",
+      "artigos": 0
+    },
+    {
+      "ficheiro": "regulamentos/estrategia-nacional-ciberseguranca-dp-256-25.md",
+      "tipo": "Decreto Presidencial",
+      "titulo": "Estratégia Nacional de Cibersegurança",
+      "numero": "Decreto Presidencial n.º 256/25",
+      "data_publicacao": "2025-12-03",
+      "estado": "por confirmar",
+      "tema": [
+        "cibersegurança"
+      ],
+      "dr": "I Série, n.º 227",
+      "pdf": "doc-2025-12-04T194855.225-1.pdf",
+      "texto": "so-pdf",
+      "revisto": false,
+      "actualizado_em": "2026-12-29",
+      "artigos": 0
+    },
+    {
+      "ficheiro": "regulamentos/partilha-infra-estruturas-dp-42-22.md",
+      "tipo": "Decreto Presidencial",
+      "titulo": "Regulamento de Partilha de Infra-Estruturas de Comunicações Electrónicas",
+      "titulo_curto": "Partilha de infra-estruturas",
+      "numero": "Decreto Presidencial n.º 42/22",
+      "data_publicacao": "2022-02-10",
+      "estado": "por confirmar",
+      "tema": [
+        "infra-estruturas",
+        "operadores"
+      ],
+      "dr": "I Série, n.º 27",
+      "pdf": "Regulamento-sobre-a-Partilha-de-Infra-Estruturas-Alterado-e-Republicado.pdf-1.pdf",
+      "texto": "completo",
+      "revisto": false,
+      "actualizado_em": "2026-12-29",
+      "anexo_citacao": "Regulamento republicado pelo",
+      "nota": "Aqui está só o regulamento republicado em anexo. O decreto que o altera e republica pode ser lido no PDF original.",
+      "relacoes": [
+        {
+          "tipo": "altera",
+          "alvo": "Decreto Presidencial n.º 166/14, de 10 de Julho"
+        },
+        {
+          "tipo": "republica",
+          "alvo": "Decreto Presidencial n.º 166/14, de 10 de Julho"
+        }
+      ],
+      "artigos": 45
+    },
+    {
+      "ficheiro": "regulamentos/roaming-nacional-dp-243-20.md",
+      "tipo": "Decreto Presidencial",
+      "titulo": "Regulamento do Roaming Nacional",
+      "numero": "Decreto Presidencial n.º 243/20",
+      "data_publicacao": "2020-09-29",
+      "estado": "por confirmar",
+      "tema": [
+        "roaming",
+        "operadores"
+      ],
+      "dr": "I Série, n.º 152",
+      "pdf": "D.P.-243-20-de-29-de-Setembro-Reg.-Roaming-Nacional.pdf",
+      "texto": "so-pdf",
+      "revisto": false,
+      "actualizado_em": "2026-12-29",
+      "artigos": 0
+    },
+    {
+      "ficheiro": "leis/videovigilancia-lei-2-20.md",
+      "tipo": "Lei",
+      "titulo": "Lei da Videovigilância",
+      "numero": "Lei n.º 2/20",
+      "data_publicacao": "2020-01-22",
+      "estado": "por confirmar",
+      "tema": [
+        "videovigilância",
+        "privacidade"
+      ],
+      "dr": "I Série, n.º 7",
+      "pdf": "200222_lei_2-20_de_22_janeiro-videovigilancia.pdf",
+      "texto": "so-pdf",
+      "revisto": false,
+      "actualizado_em": "2026-12-29",
+      "artigos": 0
+    },
+    {
+      "ficheiro": "regulamentos/altera-estatuto-organico-inacom-dp-56-a-17.md",
+      "tipo": "Decreto Presidencial",
+      "titulo": "Alteração do Estatuto Orgânico do INACOM",
+      "numero": "Decreto Presidencial n.º 56-A/17",
+      "data_publicacao": "2017-03-15",
+      "estado": "por confirmar",
+      "tema": [
+        "regulador",
+        "INACOM"
+      ],
+      "dr": "I Série, n.º 42, suplemento",
+      "pdf": "Alteracao-ao-art-12.pdf",
+      "texto": "so-pdf",
+      "revisto": false,
+      "actualizado_em": "2026-12-29",
+      "relacoes": [
+        {
+          "tipo": "altera",
+          "alvo": "estatuto-organico-inacom-dp-243-14"
+        }
+      ],
+      "artigos": 0
+    },
+    {
+      "ficheiro": "leis/redes-sistemas-informaticos-lei-7-17.md",
       "tipo": "Lei",
       "titulo": "Lei de Protecção das Redes e Sistemas Informáticos",
       "numero": "Lei n.º 7/17",
       "data_publicacao": "2017-02-16",
-      "estado": "em vigor",
-      "tema": [
-        "cibercriminalidade",
-        "segurança"
+      "estado": "revogada",
+      "fonte_estado": [
+        "https://www.afriwise.com/blog/new-cybersecurity-law",
+        "https://angolex.com/paginas/leis/lei-ciberseguranca-9a-26a.html"
       ],
-      "verificado_em": "2026-10-23",
-      "conteudo": "\n## Texto integral\n\n### Artigo 1.º\n\n(Inserir o texto oficial, copiado do Diário da República.)\n",
-      "ficheiro": "leis/redes-sistemas-informaticos-lei-7-17.md"
+      "tema": [
+        "cibersegurança",
+        "redes e sistemas"
+      ],
+      "dr": "I Série, n.º 27",
+      "texto": "em-falta",
+      "revisto": false,
+      "actualizado_em": "2026-12-29",
+      "artigos": 0
     },
     {
-      "slug": "comunicacoes-electronicas-lei-23-11",
+      "ficheiro": "regulamentos/regulamento-geral-comunicacoes-electronicas-dp-108-16.md",
+      "tipo": "Decreto Presidencial",
+      "titulo": "Regulamento Geral das Comunicações Electrónicas",
+      "titulo_curto": "Regulamento geral das comunicações electrónicas",
+      "numero": "Decreto Presidencial n.º 108/16",
+      "data_publicacao": "2016-05-25",
+      "estado": "alterada",
+      "tema": [
+        "comunicações electrónicas",
+        "operadores"
+      ],
+      "dr": "I Série, n.º 82",
+      "pdf": "RGCE.pdf",
+      "texto": "completo",
+      "revisto": false,
+      "actualizado_em": "2026-12-29",
+      "anexo_citacao": "Regulamento aprovado pelo",
+      "nota": "Este é o texto original de 2016. O Decreto Presidencial n.º 271/25 alterou-o, aditou os artigos 116.º a 130.º e republicou o regulamento. O preâmbulo não foi transcrito.",
+      "relacoes": [
+        {
+          "tipo": "revoga",
+          "alvo": "Decreto Presidencial n.º 225/11, de 15 de Agosto"
+        }
+      ],
+      "artigos_afectados": [
+        {
+          "artigos": "3, 5, 6, 9, 27, 33, 36, 41, 43, 46, 57, 59, 68, 69, 72, 78-115",
+          "efeito": "alterado",
+          "por": "Decreto Presidencial n.º 271/25"
+        }
+      ],
+      "artigos": 120
+    },
+    {
+      "ficheiro": "regulamentos/estatuto-organico-inacom-dp-243-14.md",
+      "tipo": "Decreto Presidencial",
+      "titulo": "Estatuto Orgânico do Instituto Angolano das Comunicações (INACOM)",
+      "numero": "Decreto Presidencial n.º 243/14",
+      "data_publicacao": "2014-09-09",
+      "estado": "alterada",
+      "tema": [
+        "regulador",
+        "INACOM"
+      ],
+      "dr": "I Série, n.º 167",
+      "pdf": "Estatuto-Organico-do-INACOM-D.P.-243-14-de-9-de-Setembro.pdf",
+      "texto": "so-pdf",
+      "revisto": false,
+      "actualizado_em": "2026-12-29",
+      "relacoes": [
+        {
+          "tipo": "revoga",
+          "alvo": "Decreto n.º 115/08, de 7 de Outubro"
+        }
+      ],
+      "artigos_afectados": [
+        {
+          "artigos": "12",
+          "efeito": "alterado",
+          "por": "Decreto Presidencial n.º 56-A/17"
+        }
+      ],
+      "artigos": 0
+    },
+    {
+      "ficheiro": "regulamentos/tecnologias-servicos-sociedade-informacao-dp-202-11.md",
+      "tipo": "Decreto Presidencial",
+      "titulo": "Regulamento das Tecnologias e dos Serviços da Sociedade da Informação",
+      "titulo_curto": "Tecnologias e serviços da sociedade da informação",
+      "numero": "Decreto Presidencial n.º 202/11",
+      "data_publicacao": "2011-07-22",
+      "estado": "alterada",
+      "fonte_estado": [
+        "https://angolex.com/paginas/decreto-legislativo-presidencial/regime-juridico-assinatura-electronica-certificacao-digital-14a-26a.html"
+      ],
+      "tema": [
+        "sociedade da informação",
+        "comércio electrónico",
+        "assinatura electrónica"
+      ],
+      "dr": "I Série, n.º 139",
+      "pdf": "D.P.-202-11-de-22-de-Julho-Reg.-das-Tecnologias-e-dos-Servicos-da-Sociedade-da-Informacao.pdf",
+      "texto": "completo",
+      "revisto": false,
+      "actualizado_em": "2026-12-29",
+      "anexo_citacao": "Regulamento aprovado pelo",
+      "nota": "O preâmbulo não foi transcrito. Pode lê-lo no PDF original.",
+      "artigos_afectados": [
+        {
+          "artigos": "45-54, 88",
+          "efeito": "revogado",
+          "por": "Decreto Legislativo Presidencial n.º 14/26"
+        }
+      ],
+      "artigos": 99
+    },
+    {
+      "ficheiro": "leis/comunicacoes-electronicas-lei-23-11.md",
       "tipo": "Lei",
       "titulo": "Lei das Comunicações Electrónicas e dos Serviços da Sociedade da Informação",
+      "titulo_curto": "Comunicações electrónicas e serviços da sociedade da informação",
       "numero": "Lei n.º 23/11",
       "data_publicacao": "2011-06-20",
-      "estado": "em vigor",
+      "estado": "por confirmar",
       "tema": [
         "comunicações electrónicas",
         "sociedade da informação"
       ],
-      "verificado_em": "2026-10-23",
-      "conteudo": "\n## Texto integral\n\n### Artigo 1.º\n\n(Inserir o texto oficial, copiado do Diário da República.)\n",
-      "ficheiro": "leis/comunicacoes-electronicas-lei-23-11.md"
+      "dr": "I Série, n.º 115",
+      "pdf": "LCSSI.pdf",
+      "texto": "completo",
+      "revisto": false,
+      "actualizado_em": "2026-12-29",
+      "nota": "O preâmbulo não foi transcrito. Pode lê-lo no PDF original.",
+      "relacoes": [
+        {
+          "tipo": "revoga",
+          "alvo": "Lei n.º 8/01, de 11 de Maio"
+        }
+      ],
+      "artigos": 79
     },
     {
-      "slug": "protecao-dados-pessoais-lei-22-11",
+      "ficheiro": "leis/protecao-dados-pessoais-lei-22-11.md",
       "tipo": "Lei",
-      "titulo": "Lei de Protecção de Dados Pessoais",
+      "titulo": "Lei da Protecção de Dados Pessoais",
       "numero": "Lei n.º 22/11",
       "data_publicacao": "2011-06-17",
-      "estado": "em vigor",
+      "estado": "por confirmar",
       "tema": [
         "protecção de dados",
         "privacidade"
       ],
-      "verificado_em": "2026-10-23",
-      "conteudo": "\n## Texto integral\n\n### Artigo 1.º\n\n(Inserir o texto oficial, copiado do Diário da República.)\n",
-      "ficheiro": "leis/protecao-dados-pessoais-lei-22-11.md"
+      "dr": "I Série, n.º 114",
+      "texto": "em-falta",
+      "revisto": false,
+      "actualizado_em": "2026-12-29",
+      "artigos": 0
     }
   ]
 }
