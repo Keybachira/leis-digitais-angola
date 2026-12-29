@@ -96,11 +96,16 @@ function lacos(cels: Celula[], motivo: number[]): [k: number, traco: number, sai
     // visita os cruzamentos salteados, para as emendas não ficarem todas no mesmo canto
     const ordem = [...passagens.keys()].sort((a, b) => ((a * 7919) % 101) - ((b * 7919) % 101) || a - b);
     while (agora.todos.length > 1) {
+        const donos = (k: number, l: Lado) => LADOS.flatMap((x, t) => (x.includes(l) ? [agora.dono[k * 4 + t]] : []));
         const emenda = ordem.find((c) => {
-            const [a, b] = LADOS.flatMap((x, t) => (x.includes((c & 3) as Lado) ? [agora.dono[(c >> 2) * 4 + t]] : []));
+            const [a, b] = donos(c >> 2, (c & 3) as Lado);
             return a !== b;
+        // onde a linha ressalta, o outro laço está do lado de lá
+        }) ?? ordem.find((c) => {
+            const l = (c & 3) as Lado;
+            return donos(c >> 2, l)[0] !== donos(vizinha(c >> 2, l)!, ((l + 2) % 4) as Lado)[0];
         });
-        if (emenda === undefined) break;
+        if (emenda === undefined) throw new Error("friso: ficou mais de uma linha num diploma");
         const e = passagens.get(emenda)!;
         passagens.set(emenda, e === Passagem.Cruza ? ((emenda & 3) === 1 ? Passagem.Ressalta : Passagem.Corre) : Passagem.Cruza);
         agora = percorre();
