@@ -26,7 +26,7 @@ function expande(lista: string): Set<number> {
     return s;
 }
 
-function corpo(md: string, afectados: ArtigosAfectados[], erro: (m: string) => never) {
+function corpo(md: string, decreto: string, afectados: ArtigosAfectados[], erro: (m: string) => never) {
     const elementos: Elemento[] = [];
     const artigos: Artigo[] = [];
     const temAnexo = /^# /m.test(md);
@@ -43,7 +43,7 @@ function corpo(md: string, afectados: ArtigosAfectados[], erro: (m: string) => n
         actual = null;
     };
 
-    if (temAnexo) elementos.push({tipo: "parte", id: "decreto", texto: "Decreto de aprovação"});
+    if (temAnexo) elementos.push({tipo: "parte", id: "decreto", texto: decreto});
 
     for (const linha of md.split(/\r?\n/).map((l) => l.trim()).filter(Boolean)) {
         if (linha.startsWith("# ")) {
@@ -118,7 +118,9 @@ function le(pasta: "leis" | "regulamentos", ficheiro: string): Diploma {
     const afectados = ((f.artigos_afectados ?? []) as Record<string, unknown>[]).map((a) => ({
         artigos: str(a.artigos), efeito: str(a.efeito) as Efeito, por: str(a.por),
     }));
-    const {elementos, artigos} = corpo(content, afectados, erro);
+    const relacoes = ((f.relacoes ?? []) as Record<string, unknown>[]).map((r) => ({tipo: str(r.tipo) as TipoRelacao, alvo: str(r.alvo)}));
+    const decreto = relacoes.some((r) => r.tipo === "republica") ? "Decreto de alteração" : "Decreto de aprovação";
+    const {elementos, artigos} = corpo(content, decreto, afectados, erro);
     if (texto === "completo" && !artigos.length) erro(`"completo", mas sem artigos`);
 
     return {
@@ -129,7 +131,7 @@ function le(pasta: "leis" | "regulamentos", ficheiro: string): Diploma {
         dr: str(f.dr) || undefined, pdf: str(f.pdf) || undefined, texto,
         revisto: f.revisto === true, verificadoEm: str(f.verificado_em) || undefined, actualizadoEm: str(f.actualizado_em),
         anexoCitacao: str(f.anexo_citacao) || undefined, nota: str(f.nota) || undefined,
-        relacoes: ((f.relacoes ?? []) as Record<string, unknown>[]).map((r) => ({tipo: str(r.tipo) as TipoRelacao, alvo: str(r.alvo)})),
+        relacoes,
         afectados, elementos, artigos,
     };
 }

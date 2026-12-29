@@ -58,9 +58,11 @@
       ],
       "dr": "I Série, n.º 243",
       "pdf": "Decreto-Presidencial-n-271_25_de_29.12_Republica-o-RGCE.pdf",
-      "texto": "so-pdf",
+      "texto": "completo",
       "revisto": false,
       "actualizado_em": "2026-12-29",
+      "anexo_citacao": "Regulamento republicado pelo",
+      "nota": "O preâmbulo não foi transcrito. Dos artigos 1.º e 2.º do decreto está só a frase inicial: os artigos alterados e aditados lêem-se no regulamento republicado. Em alguns pontos, a redacção desses dois artigos não coincide com a da republicação. Compare no PDF original.",
       "relacoes": [
         {
           "tipo": "altera",
@@ -71,7 +73,7 @@
           "alvo": "regulamento-geral-comunicacoes-electronicas-dp-108-16"
         }
       ],
-      "artigos": 0
+      "artigos": 135
     },
     {
       "ficheiro": "regulamentos/conselho-nacional-ciberseguranca-dp-258-25.md",
