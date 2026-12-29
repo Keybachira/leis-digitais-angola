@@ -8,7 +8,7 @@ export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
     const geral = ultimaActualizacao();
     return [
-        ...["", "/linha-do-tempo", "/sobre", ...percursos.map((p) => `/criar/${p.id}`)].map((c) => ({url: SITIO + c, lastModified: geral})),
+        ...["", "/linha-do-tempo", "/sobre", "/para-ias", ...percursos.map((p) => `/criar/${p.id}`)].map((c) => ({url: SITIO + c, lastModified: geral})),
         ...diplomas().map((d) => ({url: SITIO + d.url, lastModified: d.actualizadoEm})),
     ];
 }

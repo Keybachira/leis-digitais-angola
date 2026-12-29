@@ -8,13 +8,13 @@ export function Copiar() {
     useEffect(() => {
         const temporizadores = new Set<ReturnType<typeof setTimeout>>();
         const clique = async (e: MouseEvent) => {
-            const b = (e.target as Element).closest<HTMLButtonElement>("button[data-citar], button[data-ligar]");
+            const b = (e.target as Element).closest<HTMLButtonElement>("button[data-citar], button[data-ligar], button[data-copiar]");
             if (!b || b.dataset.feito) return;
-            const {citar, ligar} = b.dataset;
+            const {citar, ligar, copiar} = b.dataset;
             const antes = b.textContent;
-            let depois = citar ? "Citação copiada" : "Ligação copiada";
+            let depois = copiar ? "Copiado" : citar ? "Citação copiada" : "Ligação copiada";
             try {
-                await navigator.clipboard.writeText(citar ?? `${location.origin}${location.pathname}#${ligar}`);
+                await navigator.clipboard.writeText(copiar ?? citar ?? `${location.origin}${location.pathname}#${ligar}`);
             } catch {
                 depois = "Não foi possível copiar";
             }

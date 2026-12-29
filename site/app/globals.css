@@ -325,6 +325,11 @@ html:has(.fio) { scroll-padding-top: 84px; }
 .prosa h2 { font-size: 28px; margin: 48px 0 12px; }
 .prosa dt { font-weight: 600; margin-top: 14px; }
 
+.comando { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; margin-top: 14px; padding: 10px 10px 10px 18px; background: var(--superficie); border-radius: 3px; }
+.prosa code { font-size: .92em; overflow-wrap: anywhere; }
+.comando button { min-height: 44px; border: 0; background: none; color: inherit; cursor: pointer; padding: 0 14px; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+.prosa dt a { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
+
 /* ---------- rodapé ---------- */
 
 .rodape { padding: clamp(40px, 6vw, 80px) var(--m) 0; background: var(--campo); color: #fff; display: grid; gap: 6px; }
@@ -389,6 +394,8 @@ html:has(.fio) { scroll-padding-top: 84px; }
     .a-procurar .legenda li:last-child a { padding-left: 20px; }
 
     .pagina { padding-top: 28px; }
+    .comando { grid-template-columns: minmax(0, 1fr); padding: 14px 18px 4px; }
+    .comando button { justify-self: start; padding: 0; }
     .resultados { padding-top: 18px; }
     .resultado { grid-template-columns: 1fr; padding: 18px 0; }
     .origem b { display: inline; margin-right: 6px; font-size: 16px; }

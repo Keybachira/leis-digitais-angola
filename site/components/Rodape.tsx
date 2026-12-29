@@ -13,6 +13,7 @@ export function Rodape() {
             <p>Conteúdo actualizado em {data(ultimaActualizacao())}.</p>
             <nav aria-label="Rodapé">
                 <Ir href="/sobre">Sobre o projecto</Ir>
+                <Ir href="/para-ias">Ligar uma IA às leis</Ir>
                 <a href={REPO}>Contribuir no GitHub</a>
                 <a href="https://aquiles-bachira.vercel.app">Feito em Angola por Aquiles Bachira</a>
             </nav>
