@@ -350,16 +350,22 @@
       "titulo": "Lei da Protecção de Dados Pessoais",
       "numero": "Lei n.º 22/11",
       "data_publicacao": "2011-06-17",
-      "estado": "por confirmar",
+      "estado": "em vigor",
+      "fonte_estado": [
+        "https://research.lawlab.africa/angola/",
+        "https://apd.ao/ao/"
+      ],
       "tema": [
         "protecção de dados",
         "privacidade"
       ],
       "dr": "I Série, n.º 114",
-      "texto": "em-falta",
+      "pdf": "110617_lei_22-11_de_17_junho-proteccao_dados_pessoais.pdf",
+      "texto": "completo",
       "revisto": false,
       "actualizado_em": "2026-12-29",
-      "artigos": 0
+      "nota": "O preâmbulo não foi transcrito. As gralhas do original foram mantidas: por exemplo, no n.º 1 do artigo 37.º, a alínea a seguir à e) é a j). Compare no PDF original.",
+      "artigos": 67
     }
   ]
 }
